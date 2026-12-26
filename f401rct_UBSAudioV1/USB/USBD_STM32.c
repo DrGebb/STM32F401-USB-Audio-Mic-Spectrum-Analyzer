@@ -24,6 +24,8 @@
  *
  * -----------------------------------------------------------------------------
  */
+/* Modified by DrGebb, 2026: re-arm the endpoint after an incomplete ISO IN transfer. */
+
 
 /*! \page usbd_stm32 USB Device
 
