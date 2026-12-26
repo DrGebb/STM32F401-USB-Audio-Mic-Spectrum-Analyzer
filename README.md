@@ -253,3 +253,26 @@ In `mic_fft.h`, `OLED_DB_MIN` and `OLED_DB_MAX` adjust the visual dynamic range 
 - `I2C1_TX` DMA + semaphore for `ssd1306_UpdateScreen()` (wait for `BTF` before `STOP`; avoid `DMA1 Stream 3` used by `SPI2_RX`) if low-power sleep or heavy `osPriorityNormal` tasks are added later
 - Button or USB HID/CDC command to switch between `SPEC`, `DUAL`, and `WATR` OLED modes at runtime
 - Trim RAM by measuring per-thread stack usage
+
+## License
+
+Copyright (c) 2026 DrGebb
+
+My original code and documentation in this repository (the LL drivers, audio capture, FFT processing, spectrum UI, application code and this README) are released under the **MIT License**, see [LICENSE](LICENSE).
+
+### Third-party files
+
+These files are not relicensed under MIT:
+
+- `USB/USBD_STM32.c/.h`: Arm, Apache-2.0, see [LICENSE-APACHE](LICENSE-APACHE). `USBD_STM32.c` is modified to fix re-arming after an incomplete isochronous IN transfer.
+- `USB/USBD_User_ADC_Audio_0.c` and `RTE/USB/`: based on Arm MDK-Middleware templates and configuration files, see file headers.
+- `ssd1306_LL/`: the display driver is based on [afiskon/stm32-ssd1306](https://github.com/afiskon/stm32-ssd1306) (MIT), adapted to LL. Fonts keep the notices in their headers.
+- `STM32CubeMX/` and the other files in `RTE/`: see file headers.
+
+MDK-Middleware and other CMSIS Packs are not included and are downloaded at build time under their own licenses.
+
+### Toolchain notice
+
+Built with Keil MDK v6 (CMSIS-Toolbox, Arm Compiler 6.24) and MDK-Middleware under the MDK-Community (non-commercial) license. Commercial use requires a paid Arm license (MDK Essential / Professional), see [Keil MDK](https://www.keil.arm.com/keil-mdk).
+
+No prebuilt firmware is distributed.
